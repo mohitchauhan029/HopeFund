@@ -1,0 +1,397 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Donation History - HopeFund</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f8f5;
+            color: #26382d;
+            min-height: 100vh;
+        }
+
+        .header {
+            background: white;
+            padding: 20px 6%;
+            box-shadow: 0 3px 15px rgba(0, 0, 0, 0.06);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand-icon {
+            width: 48px;
+            height: 48px;
+            background: #e8f5ec;
+            color: #198754;
+            border-radius: 13px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 25px;
+        }
+
+        .brand h2 {
+            color: #185c35;
+            font-size: 23px;
+        }
+
+        .brand p {
+            color: #718075;
+            font-size: 13px;
+            margin-top: 3px;
+        }
+
+        .page-badge {
+            padding: 9px 16px;
+            border-radius: 25px;
+            background: #eaf5ed;
+            color: #198754;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 850px;
+            margin: 40px auto;
+            background: white;
+            padding: 35px;
+            border-radius: 18px;
+            border: 1px solid #e5eee7;
+            box-shadow: 0 7px 25px rgba(30, 80, 45, 0.06);
+        }
+
+        .page-heading {
+            margin-bottom: 28px;
+        }
+
+        .page-heading h1 {
+            color: #185c35;
+            font-size: 30px;
+            margin-bottom: 10px;
+        }
+
+        .page-heading p {
+            color: #718075;
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        .campaign-box {
+            background: #eaf5ed;
+            padding: 22px;
+            border-radius: 13px;
+            margin-bottom: 28px;
+            border: 1px solid #d5e9da;
+        }
+
+        .campaign-label {
+            color: #198754;
+            font-size: 12px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+
+        .campaign-box h2 {
+            color: #185c35;
+            font-size: 22px;
+            line-height: 1.5;
+            overflow-wrap: anywhere;
+        }
+
+        .donations-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 18px;
+        }
+
+        .donations-heading h3 {
+            color: #34483a;
+            font-size: 19px;
+        }
+
+        .donor-badge {
+            background: #f1f6f2;
+            color: #617265;
+            padding: 7px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .donation {
+            background: #fbfdfb;
+            border: 1px solid #e5eee7;
+            padding: 22px;
+            margin-bottom: 15px;
+            border-radius: 13px;
+            transition: 0.25s;
+        }
+
+        .donation:hover {
+            border-color: #b6ddc2;
+            box-shadow: 0 6px 18px rgba(30, 80, 45, 0.06);
+            transform: translateY(-2px);
+        }
+
+        .donation:last-child {
+            margin-bottom: 0;
+        }
+
+        .donation-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 15px;
+        }
+
+        .donor-name {
+            color: #34483a;
+            font-size: 16px;
+            font-weight: bold;
+            overflow-wrap: anywhere;
+        }
+
+        .donor-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 38px;
+            height: 38px;
+            background: #e8f5ec;
+            color: #198754;
+            border-radius: 50%;
+            margin-right: 10px;
+            font-size: 18px;
+            vertical-align: middle;
+        }
+
+        .amount {
+            color: #198754;
+            font-size: 20px;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        .donation-divider {
+            height: 1px;
+            background: #e8eee9;
+            margin-bottom: 15px;
+        }
+
+        .donation-info {
+            color: #718075;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .empty-state {
+            background: #f7faf7;
+            border: 1px dashed #cdddcf;
+            border-radius: 13px;
+            padding: 40px 20px;
+            text-align: center;
+            color: #718075;
+        }
+
+        .empty-icon {
+            font-size: 40px;
+            margin-bottom: 15px;
+        }
+
+        .empty-state h3 {
+            color: #185c35;
+            margin-bottom: 10px;
+        }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 30px;
+            background: #198754;
+            color: white;
+            padding: 13px 20px;
+            border-radius: 9px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+            transition: 0.25s;
+        }
+
+        .back-btn:hover {
+            background: #146c43;
+            transform: translateY(-2px);
+        }
+
+        footer {
+            background: #174b2d;
+            color: #e8f5eb;
+            text-align: center;
+            padding: 22px 15px;
+            font-size: 13px;
+            margin-top: 50px;
+        }
+
+        @media (max-width: 600px) {
+            .header {
+                justify-content: center;
+                text-align: center;
+                padding: 18px 5%;
+            }
+
+            .brand {
+                justify-content: center;
+            }
+
+            .container {
+                width: 92%;
+                padding: 25px 18px;
+                margin: 25px auto;
+                border-radius: 14px;
+            }
+
+            .page-heading h1 {
+                font-size: 25px;
+            }
+
+            .page-heading p {
+                font-size: 14px;
+            }
+
+            .campaign-box {
+                padding: 18px;
+            }
+
+            .campaign-box h2 {
+                font-size: 19px;
+            }
+
+            .donation {
+                padding: 18px;
+            }
+
+            .donation-top {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .amount {
+                font-size: 19px;
+            }
+
+            .back-btn {
+                width: 100%;
+                text-align: center;
+            }
+
+            footer {
+                font-size: 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="header">
+    <div class="brand">
+        <div class="brand-icon">💚</div>
+        <div>
+            <h2>HopeFund</h2>
+            <p>Making a Difference Together</p>
+        </div>
+    </div>
+
+    <div class="page-badge">
+        📊 Campaign Donation Records
+    </div>
+</header>
+
+<div class="container">
+
+    <div class="page-heading">
+        <h1>Donation History</h1>
+        <p>View the contributions received for your campaign.</p>
+    </div>
+
+    <div class="campaign-box">
+        <div class="campaign-label">Campaign Details</div>
+        <h2 th:text="${campaign.title}">Campaign Title</h2>
+    </div>
+
+    <div class="donations-heading">
+        <h3>💚 Received Donations</h3>
+        <span class="donor-badge"
+              th:text="${#lists.size(donations)} + ' Records'">
+            0 Records
+        </span>
+    </div>
+
+    <div th:if="${#lists.isEmpty(donations)}" class="empty-state">
+        <div class="empty-icon">🤝</div>
+        <h3>No Donations Yet</h3>
+        <p>Your campaign has not received any donations yet.</p>
+        <p>Donations received in the future will appear here.</p>
+    </div>
+
+    <div class="donation" th:each="donation : ${donations}">
+
+        <div class="donation-top">
+            <div class="donor-name">
+                <span class="donor-icon">👤</span>
+                <span th:text="${donation.donorName}">Donor Name</span>
+            </div>
+
+            <div class="amount">
+                ₹<span th:text="${donation.amount}">0</span>
+            </div>
+        </div>
+
+        <div class="donation-divider"></div>
+
+        <div class="donation-info">
+            Thank you for supporting this campaign and making a difference.
+        </div>
+
+    </div>
+
+    <a href="/my-campaigns" class="back-btn">
+        ← Back to My Campaigns
+    </a>
+
+</div>
+
+<footer>
+    © 2026 HopeFund. Together, We Can Make a Difference.
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,246 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - HopeFund</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --primary: #16865c;
+            --primary-dark: #106b48;
+            --text: #172b24;
+            --muted: #748178;
+            --border: #dfe9e3;
+        }
+
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 25px 15px;
+            background:
+                    radial-gradient(circle at top left, #dff5e8, transparent 45%),
+                    linear-gradient(135deg, #f4faf6, #eef5f1);
+        }
+
+        .login-wrapper {
+            width: 100%;
+            max-width: 440px;
+        }
+
+        .login-box {
+            width: 100%;
+            background: white;
+            padding: 42px 38px;
+            border-radius: 20px;
+            border: 1px solid #e5eee8;
+            box-shadow: 0 15px 45px rgba(22, 70, 45, 0.09);
+        }
+
+        .logo {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .logo img {
+            width: 175px;
+            max-width: 100%;
+            height: auto;
+            object-fit: contain;
+        }
+
+        .welcome-text {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        h2 {
+            color: var(--text);
+            font-size: 27px;
+            font-weight: 800;
+            margin-bottom: 9px;
+        }
+
+        .welcome-text p {
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 9px;
+            color: #34483b;
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px 15px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            font-size: 15px;
+            color: var(--text);
+            background: #fbfdfb;
+            transition: 0.2s;
+        }
+
+        input::placeholder {
+            color: #a0aaa4;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: white;
+            box-shadow: 0 0 0 3px rgba(22, 134, 92, 0.10);
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            margin-top: 8px;
+            border: none;
+            border-radius: 10px;
+            background: var(--primary);
+            color: white;
+            font-size: 16px;
+            font-weight: 750;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        button:hover {
+            background: var(--primary-dark);
+            transform: translateY(-1px);
+            box-shadow: 0 6px 15px rgba(22, 134, 92, 0.18);
+        }
+
+        .register-link {
+            text-align: center;
+            margin-top: 25px;
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .register-link a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 750;
+            margin-left: 4px;
+        }
+
+        .register-link a:hover {
+            text-decoration: underline;
+        }
+
+        .bottom-text {
+            text-align: center;
+            margin-top: 22px;
+            color: #84918b;
+            font-size: 12px;
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 18px 12px;
+            }
+
+            .login-box {
+                padding: 32px 22px;
+                border-radius: 16px;
+            }
+
+            h2 {
+                font-size: 24px;
+            }
+
+            .logo img {
+                width: 155px;
+            }
+
+            input {
+                padding: 13px;
+                font-size: 14px;
+            }
+
+            button {
+                padding: 14px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="login-wrapper">
+
+    <div class="login-box">
+
+        <div class="logo">
+            <img src="/images/hopefund-logo.png" alt="HopeFund Logo">
+        </div>
+
+        <div class="welcome-text">
+            <h2>Welcome Back</h2>
+            <p>Login to your HopeFund account and continue making a difference.</p>
+        </div>
+
+        <form action="/login" method="post">
+
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="Enter your email address"
+                        autocomplete="email"
+                        required>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Enter your password"
+                        autocomplete="current-password"
+                        required>
+            </div>
+
+            <button type="submit">Login to HopeFund</button>
+
+        </form>
+
+        <div class="register-link">
+            Don't have an account?
+            <a href="/register">Create Account</a>
+        </div>
+
+    </div>
+
+    <div class="bottom-text">
+        © 2026 HopeFund. Together, We Can Make a Difference.
+    </div>
+
+</div>
+
+</body>
+</html>

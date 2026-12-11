@@ -1,0 +1,527 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Campaigns - HopeFund</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: #f5f7fc;
+            color: #252b40;
+            min-height: 100vh;
+        }
+
+        nav {
+            min-height: 78px;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 18px;
+            padding: 15px 7%;
+            box-shadow: 0 3px 18px rgba(0, 0, 0, 0.06);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo img {
+            width: 155px;
+            max-width: 100%;
+            display: block;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #424860;
+            padding: 10px 13px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            transition: 0.25s;
+        }
+
+        nav a:hover {
+            color: #6258e8;
+            background: #f0efff;
+        }
+
+        .hero {
+            padding: 55px 7% 35px;
+            background:
+                    radial-gradient(circle at top left, #e7eaff, transparent 40%),
+                    linear-gradient(135deg, #f8f9ff, #f0f3ff);
+        }
+
+        .hero-tag {
+            display: inline-block;
+            background: #e7e7ff;
+            color: #6258e8;
+            font-weight: 700;
+            font-size: 12px;
+            letter-spacing: 1px;
+            padding: 8px 16px;
+            border-radius: 30px;
+            margin-bottom: 18px;
+        }
+
+        .hero h1 {
+            font-size: clamp(30px, 4vw, 43px);
+            font-weight: 800;
+            margin-bottom: 12px;
+            color: #252b40;
+        }
+
+        .hero h1 span {
+            color: #6258e8;
+        }
+
+        .hero p {
+            font-size: 16px;
+            color: #687087;
+            line-height: 1.7;
+        }
+
+        .container {
+            width: 88%;
+            max-width: 1250px;
+            margin: 35px auto 75px;
+        }
+
+        .top-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .section-title {
+            font-size: 25px;
+            color: #303650;
+        }
+
+        .create-btn {
+            display: inline-block;
+            background: linear-gradient(100deg, #6258e8, #8067ef);
+            color: white;
+            padding: 14px 22px;
+            border-radius: 11px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 14px;
+            transition: 0.25s;
+            box-shadow: 0 5px 14px rgba(98, 88, 232, 0.18);
+        }
+
+        .create-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(98, 88, 232, 0.28);
+        }
+
+        .campaign-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+            gap: 25px;
+            align-items: stretch;
+        }
+
+        .campaign {
+            background: white;
+            border-radius: 18px;
+            overflow: hidden;
+            border: 1px solid #edf0f7;
+            box-shadow: 0 8px 28px rgba(38, 45, 75, 0.06);
+            transition: 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .campaign:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(69, 71, 145, 0.13);
+        }
+
+        .campaign-image {
+            width: 100%;
+            height: 210px;
+            object-fit: cover;
+            display: block;
+            background: #eef1ff;
+        }
+
+        .image-placeholder {
+            height: 210px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #e8edff, #f4eaff);
+            color: #6258e8;
+            font-size: 55px;
+        }
+
+        .campaign-content {
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+
+        .campaign h2 {
+            color: #303650;
+            font-size: 22px;
+            line-height: 1.4;
+            margin-bottom: 13px;
+            overflow-wrap: anywhere;
+        }
+
+        .description {
+            color: #727991;
+            line-height: 1.7;
+            font-size: 14px;
+            margin-bottom: 22px;
+            overflow-wrap: anywhere;
+        }
+
+        .stats {
+            background: #f7f8fc;
+            border-radius: 12px;
+            padding: 17px;
+            margin-bottom: 20px;
+        }
+
+        .stat-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+            font-size: 14px;
+            color: #727991;
+        }
+
+        .stat-row:last-of-type {
+            margin-bottom: 0;
+        }
+
+        .stat-value {
+            color: #303650;
+            font-weight: 700;
+        }
+
+        .raised-value {
+            color: #6258e8;
+            font-weight: 700;
+        }
+
+        .progress {
+            width: 100%;
+            height: 10px;
+            background: #e8eaf3;
+            border-radius: 20px;
+            overflow: hidden;
+            margin-top: 16px;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #6258e8, #8b5cf6);
+            border-radius: 20px;
+        }
+
+        .funded {
+            color: #6258e8;
+            font-size: 12px;
+            font-weight: 700;
+            margin-top: 10px;
+        }
+
+        .campaign-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: auto;
+        }
+
+        .action-btn {
+            flex: 1;
+            min-width: 105px;
+            display: inline-block;
+            text-align: center;
+            padding: 12px 10px;
+            border-radius: 9px;
+            text-decoration: none;
+            color: white;
+            font-size: 13px;
+            font-weight: 700;
+            transition: 0.25s;
+        }
+
+        .edit-btn {
+            background: linear-gradient(100deg, #6258e8, #8067ef);
+        }
+
+        .history-btn {
+            background: #0b8c83;
+        }
+
+        .delete-btn {
+            background: #e34d59;
+        }
+
+        .action-btn:hover {
+            opacity: 0.88;
+            transform: translateY(-2px);
+        }
+
+        .no-campaigns {
+            text-align: center;
+            background: white;
+            padding: 60px 25px;
+            border-radius: 18px;
+            border: 1px solid #edf0f7;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.04);
+        }
+
+        .empty-icon {
+            font-size: 50px;
+            margin-bottom: 18px;
+        }
+
+        .no-campaigns h2 {
+            color: #303650;
+            margin-bottom: 12px;
+        }
+
+        .no-campaigns p {
+            color: #727991;
+            line-height: 1.7;
+            margin-bottom: 22px;
+        }
+
+        footer {
+            background: #252b40;
+            color: #cbd0df;
+            text-align: center;
+            padding: 28px 20px;
+            font-size: 14px;
+        }
+
+        @media (max-width: 850px) {
+            nav {
+                justify-content: center;
+                padding: 15px 4%;
+            }
+
+            .nav-links {
+                justify-content: center;
+            }
+
+            .container {
+                width: 92%;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .hero {
+                padding: 40px 5% 30px;
+            }
+
+            .hero h1 {
+                font-size: 30px;
+            }
+
+            .container {
+                margin: 25px auto 55px;
+            }
+
+            .top-section {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .campaign-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .campaign-content {
+                padding: 20px;
+            }
+
+            nav a {
+                font-size: 13px;
+                padding: 8px 10px;
+            }
+        }
+
+        @media (max-width: 380px) {
+            nav a {
+                font-size: 12px;
+                padding: 7px;
+            }
+
+            .campaign-actions {
+                flex-direction: column;
+            }
+
+            .action-btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">
+        <a href="/">
+            <img src="/images/hopefund-logo.png" alt="HopeFund Logo">
+        </a>
+    </div>
+
+    <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/campaigns">Campaigns</a>
+        <a href="/my-campaigns">My Campaigns</a>
+        <a href="/campaigns/create">Create Campaign</a>
+        <a href="/about">About</a>
+    </div>
+</nav>
+
+<section class="hero">
+    <div class="hero-tag">YOUR IMPACT MATTERS</div>
+    <h1>My <span>Campaigns</span></h1>
+    <p>Manage your campaigns, track donations and make a difference.</p>
+</section>
+
+<div class="container">
+
+    <div class="top-section">
+        <h2 class="section-title">Your Campaign Dashboard</h2>
+
+        <a href="/campaigns/create" class="create-btn">
+            + Create New Campaign
+        </a>
+    </div>
+
+    <div class="no-campaigns" th:if="${#lists.isEmpty(campaigns)}">
+        <div class="empty-icon">💜</div>
+        <h2>No Campaigns Yet</h2>
+        <p>You haven't created any campaigns yet.<br>
+            Start your journey and help make a positive difference.
+        </p>
+
+        <a href="/campaigns/create" class="create-btn">
+            + Start a Campaign
+        </a>
+    </div>
+
+    <div class="campaign-grid">
+
+        <div class="campaign" th:each="campaign : ${campaigns}">
+
+            <img th:if="${campaign.imagePath != null and !campaign.imagePath.isEmpty()}"
+                 th:src="${campaign.imagePath}"
+                 class="campaign-image"
+                 alt="Campaign Image">
+
+            <div th:if="${campaign.imagePath == null or campaign.imagePath.isEmpty()}"
+                 class="image-placeholder">
+                ❤️
+            </div>
+
+            <div class="campaign-content">
+
+                <h2 th:text="${campaign.title}">
+                    Campaign Title
+                </h2>
+
+                <p class="description"
+                   th:text="${campaign.description}">
+                    Campaign Description
+                </p>
+
+                <div class="stats">
+
+                    <div class="stat-row">
+                        <span>🎯 Goal Amount</span>
+                        <span class="stat-value">
+                            ₹<span th:text="${campaign.goalAmount}">0</span>
+                        </span>
+                    </div>
+
+                    <div class="stat-row">
+                        <span>💰 Total Raised</span>
+                        <span class="raised-value">
+                            ₹<span th:text="${campaign.raisedAmount}">0</span>
+                        </span>
+                    </div>
+
+                    <div class="progress">
+                        <div class="progress-bar"
+                             th:style="${'width:' + (campaign.goalAmount > 0 ? (campaign.raisedAmount * 100.0 / campaign.goalAmount > 100.0 ? 100.0 : campaign.raisedAmount * 100.0 / campaign.goalAmount) : 0.0) + '%'}">
+                        </div>
+                    </div>
+
+                    <div class="funded">
+                        <span th:text="${campaign.goalAmount > 0 ? #numbers.formatDecimal(campaign.raisedAmount * 100.0 / campaign.goalAmount, 1, 2) : '0.00'}">
+                            0.00
+                        </span>% Funded
+                    </div>
+
+                </div>
+
+                <div class="campaign-actions">
+
+                    <a th:href="@{/campaigns/edit/{id}(id=${campaign.id})}"
+                       class="action-btn edit-btn">
+                        ✏️ Edit
+                    </a>
+
+                    <a th:href="@{/campaign-donations(campaignId=${campaign.id})}"
+                       class="action-btn history-btn">
+                        💰 History
+                    </a>
+
+                    <a th:href="@{/campaigns/delete/{id}(id=${campaign.id})}"
+                       class="action-btn delete-btn"
+                       onclick="return confirm('Are you sure you want to delete this campaign?');">
+                        🗑 Delete
+                    </a>
+
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+<footer>
+    © 2026 HopeFund. Together, We Can Make a Difference.
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,453 @@
+
+
+<!DOCTYPE html>
+
+<html lang="en" xmlns\:th="[http://www.thymeleaf.org](http://www.thymeleaf.org)">
+
+<head>     <meta charset="UTF-8">     <meta name="viewport" content="width=device-width, initial-scale=1.0">     <title>Contact Us - HopeFund\</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: #f5f8fa;
+            color: #25352d;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        nav {
+            min-height: 78px;
+            background: rgba(255, 255, 255, 0.97);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 18px;
+            padding: 15px 7%;
+            box-shadow: 0 3px 18px rgba(0, 0, 0, 0.06);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo img {
+            width: 155px;
+            max-width: 100%;
+            display: block;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #3d5145;
+            padding: 10px 13px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            transition: 0.25s;
+        }
+
+        nav a:hover {
+            color: #16834a;
+            background: #eaf7ef;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 75px 20px 45px;
+            background:
+                    radial-gradient(circle at top left, #e1f5e8, transparent 40%),
+                    linear-gradient(135deg, #f8fcf9, #eff8f2);
+        }
+
+        .hero-tag {
+            display: inline-block;
+            background: #e1f4e8;
+            color: #16834a;
+            font-weight: 700;
+            font-size: 12px;
+            letter-spacing: 1px;
+            padding: 8px 16px;
+            border-radius: 30px;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 {
+            font-size: clamp(30px, 4vw, 46px);
+            font-weight: 800;
+            margin-bottom: 15px;
+            color: #25352d;
+            letter-spacing: -1px;
+        }
+
+        .hero h1 span {
+            color: #16834a;
+        }
+
+        .hero p {
+            font-size: 16px;
+            color: #68796e;
+            line-height: 1.8;
+            max-width: 650px;
+            margin: 0 auto;
+        }
+
+        .container {
+            width: 88%;
+            max-width: 1100px;
+            margin: 50px auto 75px;
+            flex: 1;
+        }
+
+        .section-heading {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .section-heading h2 {
+            font-size: 30px;
+            color: #25352d;
+            margin-bottom: 12px;
+        }
+
+        .section-heading p {
+            color: #718078;
+            font-size: 15px;
+            line-height: 1.7;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .contact-card {
+            background: white;
+            padding: 35px 25px;
+            border-radius: 18px;
+            text-align: center;
+            border: 1px solid #e7eee9;
+            box-shadow: 0 8px 25px rgba(33, 70, 48, 0.06);
+            transition: transform 0.3s, box-shadow 0.3s;
+            min-width: 0;
+        }
+
+        .contact-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 15px 32px rgba(33, 70, 48, 0.12);
+        }
+
+        .contact-icon {
+            width: 65px;
+            height: 65px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 22px;
+            background: #e8f6ed;
+            border-radius: 18px;
+            font-size: 29px;
+        }
+
+        .contact-card h3 {
+            color: #16834a;
+            font-size: 20px;
+            margin-bottom: 13px;
+        }
+
+        .contact-card p {
+            color: #68796e;
+            font-size: 14px;
+            line-height: 1.8;
+            overflow-wrap: anywhere;
+        }
+
+        .contact-card a {
+            color: #16834a;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .contact-card a:hover {
+            text-decoration: underline;
+        }
+
+        .message-box {
+            margin-top: 40px;
+            padding: 35px;
+            border-radius: 18px;
+            background: linear-gradient(135deg, #e6f5eb, #f4faf6);
+            text-align: center;
+            border: 1px solid #dceee2;
+        }
+
+        .message-box h2 {
+            color: #25352d;
+            margin-bottom: 12px;
+            font-size: 25px;
+        }
+
+        .message-box p {
+            color: #68796e;
+            line-height: 1.8;
+            font-size: 15px;
+        }
+
+        footer {
+            background: #183b2a;
+            color: #d3e5d9;
+            text-align: center;
+            padding: 28px 20px;
+            font-size: 14px;
+            margin-top: auto;
+        }
+
+        .user-menu {
+            position: relative;
+            display: inline-block;
+        }
+
+        .user-name {
+            cursor: pointer;
+            padding: 10px 13px;
+            display: inline-block;
+            border-radius: 8px;
+            color: #16834a;
+            font-weight: 700;
+            background: #eaf7ef;
+        }
+
+        .user-dropdown {
+            display: none;
+            position: absolute;
+            right: 0;
+            top: 100%;
+            background: white;
+            min-width: 190px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.13);
+            border-radius: 12px;
+            padding: 8px;
+            z-index: 1000;
+            border: 1px solid #e7eee9;
+        }
+
+        .user-dropdown a {
+            display: block;
+            padding: 12px 15px;
+            color: #3d5145;
+            text-decoration: none;
+            border-radius: 8px;
+        }
+
+        .user-dropdown a:hover {
+            background: #eaf7ef;
+            color: #16834a;
+        }
+
+        .user-menu:hover .user-dropdown,
+        .user-menu:focus-within .user-dropdown {
+            display: block;
+        }
+
+        @media (max-width: 900px) {
+            nav {
+                justify-content: center;
+                padding: 15px 4%;
+            }
+
+            .nav-links {
+                justify-content: center;
+            }
+
+            .contact-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .contact-card:last-child {
+                grid-column: 1 / -1;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .hero {
+                padding: 45px 18px 30px;
+            }
+
+            .hero h1 {
+                font-size: 31px;
+            }
+
+            .hero p {
+                font-size: 15px;
+            }
+
+            .container {
+                width: 92%;
+                margin: 35px auto 50px;
+            }
+
+            .section-heading h2 {
+                font-size: 25px;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .contact-card:last-child {
+                grid-column: auto;
+            }
+
+            .contact-card {
+                padding: 30px 22px;
+            }
+
+            .message-box {
+                padding: 28px 20px;
+            }
+
+            nav a {
+                font-size: 13px;
+                padding: 8px 10px;
+            }
+        }
+
+        @media (max-width: 380px) {
+            .nav-links {
+                gap: 4px;
+            }
+
+            nav a {
+                font-size: 12px;
+                padding: 7px;
+            }
+
+            .hero h1 {
+                font-size: 27px;
+            }
+        }
+    </style>
+
+
+    </head>
+
+<body>
+
+<nav>     <div class="logo">         <a href="/">             <img src="/images/hopefund-logo.png" alt="HopeFund Logo">         </a>     </div>
+
+
+    <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/campaigns">Campaigns</a>
+        <a href="/about">About</a>
+
+        <span th:if="${loggedInUser == null}">
+        <a href="/login">Login</a>
+    </span>
+
+        <div th:if="${loggedInUser != null}" class="user-menu">
+        <span class="user-name" tabindex="0">
+            👤 <span th:text="${loggedInUser.getName()}">User</span>
+        </span>
+
+            <div class="user-dropdown">
+                <a href="/donor-dashboard">📊 Dashboard</a>
+                <a href="/logout">🚪 Logout</a>
+            </div>
+        </div>
+    </div>
+
+
+    </nav>
+
+<section class="hero">     <div class="hero-tag">WE ARE HERE TO HELP</div>
+
+
+    <h1>Contact <span>HopeFund</span></h1>
+
+    <p>
+        Have a question, need assistance, or want to know more about our platform?
+        We'd love to hear from you.
+    </p>
+
+
+    </section>
+
+<div class="container">
+
+
+    <div class="section-heading">
+        <h2>Get In Touch</h2>
+        <p>Connect with us through the following contact details.</p>
+    </div>
+
+    <div class="contact-grid">
+
+        <div class="contact-card">
+            <div class="contact-icon">📧</div>
+            <h3>Email Us</h3>
+            <p>
+                For queries and support, contact us at
+                <br>
+                <a href="mailto:support@hopefund.com">
+                    support@hopefund.com
+                </a>
+            </p>
+        </div>
+
+        <div class="contact-card">
+            <div class="contact-icon">📞</div>
+            <h3>Call Us</h3>
+            <p>
+                We're available for your questions.
+                <br>
+                <a href="tel:+919876543210">
+                    +91 98765 43210
+                </a>
+            </p>
+        </div>
+
+        <div class="contact-card">
+            <div class="contact-icon">📍</div>
+            <h3>Our Location</h3>
+            <p>
+                HopeFund
+                <br>
+                Dehradun, Uttarakhand, India
+            </p>
+        </div>
+
+    </div>
+
+    <div class="message-box">
+        <h2>Every Question Matters ❤️</h2>
+        <p>
+            HopeFund is committed to making charitable giving easier
+            and more transparent. Thank you for being a part of our journey.
+        </p>
+    </div>
+
+
+    </div>
+
+<footer>
+    &#x20;   © 2026 HopeFund. Together, We Can Make a Difference.
+    </footer>
+
+</body>
+</html>

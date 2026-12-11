@@ -1,0 +1,471 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Donate - HopeFund</title>
+
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #eaf6ee, #f7faf8);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 35px 18px;
+            color: #26382d;
+        }
+
+        .donate-box {
+            width: 490px;
+            max-width: 100%;
+            background: white;
+            padding: 38px;
+            border-radius: 22px;
+            border: 1px solid #e5eee7;
+            box-shadow: 0 15px 45px rgba(35, 75, 49, 0.10);
+        }
+
+        .logo {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .logo img {
+            width: 175px;
+            max-width: 100%;
+        }
+
+        .heading-tag {
+            display: block;
+            width: fit-content;
+            margin: 0 auto 15px;
+            background: #e5f5eb;
+            color: #16834a;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            padding: 8px 15px;
+            border-radius: 30px;
+        }
+
+        h2 {
+            text-align: center;
+            color: #26382d;
+            font-size: 27px;
+            font-weight: 800;
+            margin-bottom: 12px;
+        }
+
+        .campaign-title {
+            text-align: center;
+            color: #16834a;
+            margin-bottom: 25px;
+            font-weight: 700;
+            font-size: 18px;
+            overflow-wrap: anywhere;
+        }
+
+        .campaign-info {
+            background: #f2faf5;
+            border: 1px solid #e0eee4;
+            padding: 20px;
+            border-radius: 14px;
+            margin-bottom: 28px;
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 0;
+            color: #68796e;
+            font-size: 14px;
+        }
+
+        .info-row:not(:last-child) {
+            border-bottom: 1px solid #e0eee4;
+        }
+
+        .info-row strong {
+            color: #34483a;
+        }
+
+        .raised-amount {
+            color: #16834a !important;
+            font-weight: 700;
+        }
+
+        .remaining-amount {
+            color: #16834a !important;
+            font-weight: 700;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 9px;
+            color: #35493b;
+            font-weight: 700;
+            font-size: 14px;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px;
+            margin-bottom: 22px;
+            border: 1px solid #dce7df;
+            border-radius: 11px;
+            font-size: 15px;
+            background: #fbfdfb;
+            color: #26382d;
+            transition: border-color 0.25s, box-shadow 0.25s;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #16834a;
+            box-shadow: 0 0 0 3px rgba(22, 131, 74, 0.10);
+            background: white;
+        }
+
+        input::placeholder {
+            color: #a0aaa3;
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 11px;
+            background: linear-gradient(100deg, #16834a, #249b5c);
+            color: white;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.25s, box-shadow 0.25s;
+            box-shadow: 0 6px 16px rgba(22, 131, 74, 0.18);
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 9px 22px rgba(22, 131, 74, 0.25);
+        }
+
+        button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .message {
+            margin-top: 17px;
+            text-align: center;
+            color: #b42318;
+            background: #fff0ee;
+            border: 1px solid #ffd9d4;
+            padding: 12px;
+            border-radius: 10px;
+            font-size: 13px;
+            line-height: 1.6;
+            overflow-wrap: anywhere;
+        }
+
+        .back-link {
+            text-align: center;
+            margin-top: 24px;
+        }
+
+        .back-link a {
+            color: #16834a;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 14px;
+        }
+
+        .back-link a:hover {
+            text-decoration: underline;
+        }
+
+        .bottom-note {
+            text-align: center;
+            color: #87948b;
+            font-size: 12px;
+            line-height: 1.7;
+            margin-top: 25px;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 20px 14px;
+                align-items: flex-start;
+            }
+
+            .donate-box {
+                padding: 28px 22px;
+                border-radius: 17px;
+                margin: auto 0;
+            }
+
+            .logo img {
+                width: 150px;
+            }
+
+            h2 {
+                font-size: 24px;
+            }
+
+            .campaign-title {
+                font-size: 16px;
+            }
+
+            .info-row {
+                font-size: 13px;
+            }
+
+            input {
+                font-size: 14px;
+                padding: 12px;
+            }
+        }
+
+        @media (max-width: 360px) {
+            .donate-box {
+                padding: 24px 17px;
+            }
+
+            h2 {
+                font-size: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="donate-box">
+
+    <div class="logo">
+        <a href="/">
+            <img src="/images/hopefund-logo.png" alt="HopeFund">
+        </a>
+    </div>
+
+    <span class="heading-tag">SPREAD HOPE</span>
+
+    <h2>Support This Campaign</h2>
+
+    <div class="campaign-title"
+         th:text="${campaign.title}">
+        Campaign Title
+    </div>
+
+    <div class="campaign-info">
+
+        <div class="info-row">
+            <strong>Campaign Goal</strong>
+            <span>
+                ₹<span th:text="${campaign.goalAmount}">0</span>
+            </span>
+        </div>
+
+        <div class="info-row">
+            <strong>Total Raised</strong>
+            <span class="raised-amount">
+                ₹<span th:text="${campaign.raisedAmount}">0</span>
+            </span>
+        </div>
+
+        <div class="info-row">
+            <strong>Remaining Goal</strong>
+            <span class="remaining-amount">
+                ₹<span th:text="${campaign.goalAmount - campaign.raisedAmount}">0</span>
+            </span>
+        </div>
+
+    </div>
+
+    <form id="donationForm">
+
+        <input type="hidden"
+               id="campaignId"
+               th:value="${campaign.id}">
+
+        <label for="donorName">Your Name</label>
+        <input type="text"
+               id="donorName"
+               placeholder="Enter your name"
+               maxlength="100"
+               required>
+
+        <label for="amount">Donation Amount (₹)</label>
+        <input type="number"
+               id="amount"
+               placeholder="Enter donation amount"
+               min="1"
+               th:max="${campaign.goalAmount - campaign.raisedAmount}"
+               step="0.01"
+               required>
+
+        <button type="submit" id="donateButton">
+            ❤️ Donate Now
+        </button>
+
+    </form>
+
+    <div class="message" id="message" style="display:none;"></div>
+
+    <div class="back-link">
+        <a href="/campaigns">← Back to Campaigns</a>
+    </div>
+
+    <p class="bottom-note">
+        Your generosity brings hope to someone in need.
+        <br>
+        Thank you for supporting HopeFund ❤️
+    </p>
+
+</div>
+
+<script>
+    const donationForm = document.getElementById("donationForm");
+    const donateButton = document.getElementById("donateButton");
+    const message = document.getElementById("message");
+
+    function showMessage(text) {
+        message.textContent = text;
+        message.style.display = "block";
+    }
+
+    donationForm.addEventListener("submit", async function(event) {
+        event.preventDefault();
+
+        const campaignId = document.getElementById("campaignId").value;
+        const donorName = document.getElementById("donorName").value.trim();
+        const amount = document.getElementById("amount").value;
+
+        if (!donorName || Number(amount) < 1) {
+            showMessage("Please enter valid donation details.");
+            return;
+        }
+
+        donateButton.disabled = true;
+        donateButton.textContent = "Preparing Payment...";
+        message.style.display = "none";
+
+        try {
+            const orderData = new URLSearchParams();
+
+            orderData.append("campaignId", campaignId);
+            orderData.append("donorName", donorName);
+            orderData.append("amount", amount);
+
+            const orderResponse = await fetch("/create-razorpay-order", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/x-www-form-urlencoded"
+                },
+                body: orderData
+            });
+
+            if (!orderResponse.ok) {
+                throw new Error("Unable to create payment order. Please try again.");
+            }
+
+            const order = await orderResponse.json();
+
+            const options = {
+                key: order.key,
+                amount: order.amount,
+                currency: order.currency,
+                name: "HopeFund",
+                description: "Donation for " +
+                    document.querySelector(".campaign-title").textContent.trim(),
+                order_id: order.orderId,
+
+                prefill: {
+                    name: order.donorName
+                },
+
+                theme: {
+                    color: "#16834a"
+                },
+
+                handler: async function(paymentResponse) {
+                    showMessage("Verifying payment...");
+
+                    try {
+                        const verifyData = new URLSearchParams();
+
+                        verifyData.append("razorpayOrderId", paymentResponse.razorpay_order_id);
+                        verifyData.append("razorpayPaymentId", paymentResponse.razorpay_payment_id);
+                        verifyData.append("razorpaySignature", paymentResponse.razorpay_signature);
+
+                        const verifyResponse = await fetch("/verify-razorpay-payment", {
+                            method: "POST",
+                            headers: {
+                                "Content-Type": "application/x-www-form-urlencoded"
+                            },
+                            body: verifyData
+                        });
+
+                        const result = await verifyResponse.json();
+
+                        if (verifyResponse.ok && result.status === "SUCCESS") {
+                            alert("Payment successful! Thank you for supporting HopeFund.");
+                            window.location.href = "/campaigns";
+                        } else {
+                            showMessage(result.message || "Payment verification failed.");
+                            donateButton.disabled = false;
+                            donateButton.textContent = "❤️ Donate Now";
+                        }
+
+                    } catch (error) {
+                        showMessage("Payment verification failed. Please contact the administrator before retrying.");
+                        donateButton.disabled = false;
+                        donateButton.textContent = "❤️ Donate Now";
+                    }
+                },
+
+                modal: {
+                    ondismiss: function() {
+                        donateButton.disabled = false;
+                        donateButton.textContent = "❤️ Donate Now";
+                        showMessage("Payment window closed. You can try again.");
+                    }
+                }
+            };
+
+            const checkout = new Razorpay(options);
+
+            checkout.on("payment.failed", function(response) {
+                showMessage("Payment failed: " +
+                    (response.error.description || "Please try again."));
+
+                donateButton.disabled = false;
+                donateButton.textContent = "❤️ Donate Now";
+            });
+
+            checkout.open();
+
+        } catch (error) {
+            showMessage(error.message || "Something went wrong.");
+            donateButton.disabled = false;
+            donateButton.textContent = "❤️ Donate Now";
+        }
+    });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,798 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Donor Dashboard - HopeFund</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #16865c;
+            --primary-dark: #106b48;
+            --primary-light: #e8f7ef;
+            --dark: #172b24;
+            --text: #475467;
+            --muted: #84918b;
+            --bg: #f5f8f6;
+            --white: #ffffff;
+            --border: #e6eee9;
+        }
+
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: var(--bg);
+            color: var(--dark);
+            min-height: 100vh;
+        }
+
+        /* NAVBAR */
+
+        nav {
+            background: var(--white);
+            padding: 17px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .logo {
+            font-size: 27px;
+            font-weight: 800;
+            color: var(--primary);
+            letter-spacing: -1px;
+        }
+
+        .logo span {
+            color: var(--dark);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text);
+            font-size: 14px;
+            font-weight: 600;
+            padding: 10px 15px;
+            border-radius: 8px;
+            transition: 0.2s;
+        }
+
+        nav a:hover {
+            color: var(--primary);
+            background: var(--primary-light);
+        }
+
+        nav a.active {
+            background: var(--primary-light);
+            color: var(--primary);
+        }
+
+        .logout-link {
+            color: #b42318 !important;
+        }
+
+        .logout-link:hover {
+            background: #fff0ee !important;
+        }
+
+        /* MAIN CONTAINER */
+
+        .container {
+            width: 88%;
+            max-width: 1200px;
+            margin: 40px auto;
+        }
+
+        /* WELCOME SECTION */
+
+        .welcome {
+            background: linear-gradient(120deg, #116b49, #209768);
+            padding: 35px 38px;
+            border-radius: 18px;
+            color: white;
+            margin-bottom: 30px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 28px rgba(22, 134, 92, 0.12);
+        }
+
+        .welcome::after {
+            content: "";
+            position: absolute;
+            width: 220px;
+            height: 220px;
+            border: 35px solid rgba(255, 255, 255, 0.07);
+            border-radius: 50%;
+            right: -60px;
+            top: -70px;
+        }
+
+        .welcome-label {
+            display: inline-block;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: #d4f7e3;
+            margin-bottom: 12px;
+        }
+
+        .welcome h1 {
+            font-size: 32px;
+            margin-bottom: 12px;
+            font-weight: 750;
+        }
+
+        .welcome p {
+            color: #e1f5e9;
+            line-height: 1.7;
+            max-width: 650px;
+            font-size: 15px;
+        }
+
+        .welcome-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .welcome-btn {
+            display: inline-block;
+            text-decoration: none;
+            background: white;
+            color: var(--primary-dark);
+            padding: 12px 20px;
+            border-radius: 9px;
+            font-size: 14px;
+            font-weight: 700;
+            transition: 0.2s;
+            position: relative;
+            z-index: 2;
+        }
+
+        .welcome-btn:hover {
+            background: #e8f7ef;
+            transform: translateY(-2px);
+        }
+
+        /* SECTION HEADINGS */
+
+        .section-heading {
+            margin-bottom: 22px;
+        }
+
+        .section-heading h2 {
+            font-size: 23px;
+            font-weight: 750;
+            margin-bottom: 7px;
+        }
+
+        .section-heading p {
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        /* STAT CARDS */
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+            margin-bottom: 38px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 26px;
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            box-shadow: 0 5px 18px rgba(28, 55, 40, 0.035);
+            transition: 0.25s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 25px rgba(28, 55, 40, 0.07);
+        }
+
+        .stat-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 22px;
+        }
+
+        .stat-icon {
+            width: 48px;
+            height: 48px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 12px;
+            background: var(--primary-light);
+            color: var(--primary);
+            font-size: 23px;
+        }
+
+        .stat-label {
+            color: var(--muted);
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .stat-card h2 {
+            color: var(--dark);
+            font-size: 30px;
+            font-weight: 800;
+            overflow-wrap: anywhere;
+        }
+
+        .stat-note {
+            font-size: 12px;
+            color: var(--muted);
+            margin-top: 9px;
+        }
+
+        /* DONATION HISTORY */
+
+        .history {
+            background: white;
+            padding: 30px;
+            border-radius: 17px;
+            border: 1px solid var(--border);
+            box-shadow: 0 5px 18px rgba(28, 55, 40, 0.035);
+        }
+
+        .history-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 25px;
+        }
+
+        .history-header h2 {
+            font-size: 23px;
+            margin-bottom: 8px;
+        }
+
+        .history-header p {
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .history-badge {
+            background: var(--primary-light);
+            color: var(--primary-dark);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 9px 14px;
+            border-radius: 30px;
+            white-space: nowrap;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 950px;
+        }
+
+        th {
+            background: #f7faf8;
+            color: #53635b;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            font-weight: 750;
+            padding: 17px 16px;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+
+        td {
+            padding: 17px 16px;
+            font-size: 13px;
+            color: var(--text);
+            border-bottom: 1px solid #edf2ef;
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        tbody tr {
+            transition: 0.2s;
+        }
+
+        tbody tr:hover {
+            background: #f8fcf9;
+        }
+
+        .donation-id {
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .campaign-name {
+            font-weight: 700;
+            color: var(--dark);
+        }
+
+        .amount {
+            font-weight: 750;
+            color: var(--primary-dark);
+            white-space: nowrap;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 7px 12px;
+            border-radius: 30px;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 0.3px;
+            white-space: nowrap;
+        }
+
+        .success {
+            color: #087443;
+            background: #dcfce7;
+        }
+
+        .pending {
+            color: #b45309;
+            background: #fef3c7;
+        }
+
+        .failed {
+            color: #b91c1c;
+            background: #fee2e2;
+        }
+
+        .receipt-btn {
+            display: inline-block;
+            padding: 9px 13px;
+            background: var(--primary);
+            color: white;
+            text-decoration: none;
+            border-radius: 7px;
+            font-size: 12px;
+            font-weight: 700;
+            white-space: nowrap;
+            transition: 0.2s;
+        }
+
+        .receipt-btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-1px);
+        }
+
+        .receipt-disabled {
+            color: #98a2b3;
+            font-size: 12px;
+        }
+
+        /* EMPTY STATE */
+
+        .empty {
+            text-align: center;
+            padding: 55px 20px;
+            background: #f9fbfa;
+            border: 1px dashed #cbdcd2;
+            border-radius: 12px;
+            margin-top: 10px;
+        }
+
+        .empty-icon {
+            width: 65px;
+            height: 65px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: var(--primary-light);
+            color: var(--primary);
+            border-radius: 50%;
+            font-size: 30px;
+            margin: 0 auto 20px;
+        }
+
+        .empty h3 {
+            margin-bottom: 10px;
+            font-size: 20px;
+        }
+
+        .empty p {
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .donate-btn {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 13px 23px;
+            background: var(--primary);
+            color: white;
+            text-decoration: none;
+            border-radius: 9px;
+            font-weight: 700;
+            font-size: 14px;
+            transition: 0.2s;
+        }
+
+        .donate-btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        /* FOOTER */
+
+        footer {
+            text-align: center;
+            padding: 28px 15px;
+            color: var(--muted);
+            margin-top: 35px;
+            border-top: 1px solid var(--border);
+            font-size: 13px;
+            background: white;
+        }
+
+        footer span {
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 900px) {
+            .container {
+                width: 92%;
+            }
+
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .stat-card:last-child {
+                grid-column: span 2;
+            }
+        }
+
+        @media (max-width: 650px) {
+            nav {
+                padding: 17px 5%;
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .nav-links {
+                width: 100%;
+                gap: 5px;
+            }
+
+            nav a {
+                padding: 9px 11px;
+                font-size: 13px;
+            }
+
+            .container {
+                width: 94%;
+                margin: 25px auto;
+            }
+
+            .welcome {
+                padding: 27px 23px;
+                border-radius: 14px;
+            }
+
+            .welcome h1 {
+                font-size: 25px;
+            }
+
+            .welcome p {
+                font-size: 13px;
+            }
+
+            .welcome-bottom {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+
+            .stat-card:last-child {
+                grid-column: auto;
+            }
+
+            .stat-card {
+                padding: 22px;
+            }
+
+            .stat-card h2 {
+                font-size: 26px;
+            }
+
+            .history {
+                padding: 20px 15px;
+            }
+
+            .history-header h2 {
+                font-size: 20px;
+            }
+
+            .section-heading h2 {
+                font-size: 21px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">Hope<span>Fund</span></div>
+
+    <div class="nav-links">
+        <a th:href="@{/}">Home</a>
+        <a th:href="@{/campaigns}">Campaigns</a>
+        <a th:href="@{/donor-dashboard}" class="active">Dashboard</a>
+        <a th:href="@{/logout}" class="logout-link">Logout</a>
+    </div>
+</nav>
+
+<div class="container">
+
+    <!-- WELCOME -->
+
+    <div class="welcome">
+
+        <div class="welcome-bottom">
+
+            <div>
+                <span class="welcome-label">DONOR DASHBOARD</span>
+
+                <h1>
+                    Welcome,
+                    <span th:text="${user.name}">Donor</span>!
+                </h1>
+
+                <p>
+                    Thank you for being a part of HopeFund.
+                    Your kindness is making a real difference.
+                    Track your donations and access your receipts here.
+                </p>
+            </div>
+
+            <a th:href="@{/campaigns}" class="welcome-btn">
+                Explore Campaigns →
+            </a>
+
+        </div>
+
+    </div>
+
+    <!-- STATISTICS -->
+
+    <div class="section-heading">
+        <h2>Your Donation Overview</h2>
+        <p>A quick summary of your contribution to meaningful causes.</p>
+    </div>
+
+    <div class="stats">
+
+        <div class="stat-card">
+
+            <div class="stat-top">
+                <span class="stat-label">Total Donated</span>
+                <div class="stat-icon">₹</div>
+            </div>
+
+            <h2>
+                ₹<span th:text="${#numbers.formatDecimal(totalDonated, 1, 2)}">0.00</span>
+            </h2>
+
+            <p class="stat-note">Your total successful contributions</p>
+
+        </div>
+
+        <div class="stat-card">
+
+            <div class="stat-top">
+                <span class="stat-label">Successful Donations</span>
+                <div class="stat-icon">✓</div>
+            </div>
+
+            <h2 th:text="${successfulDonations}">0</h2>
+
+            <p class="stat-note">Completed donation payments</p>
+
+        </div>
+
+        <div class="stat-card">
+
+            <div class="stat-top">
+                <span class="stat-label">Total Donation Records</span>
+                <div class="stat-icon">↗</div>
+            </div>
+
+            <h2 th:text="${#lists.size(donations)}">0</h2>
+
+            <p class="stat-note">All your donation transactions</p>
+
+        </div>
+
+    </div>
+
+    <!-- DONATION HISTORY -->
+
+    <div class="history">
+
+        <div class="history-header">
+
+            <div>
+                <h2>My Donation History</h2>
+
+                <p>
+                    View your contributions, payment details
+                    and download successful donation receipts.
+                </p>
+            </div>
+
+            <span class="history-badge">
+                Donation Records
+            </span>
+
+        </div>
+
+        <div class="table-wrapper">
+
+            <table th:if="${not #lists.isEmpty(donations)}">
+
+                <thead>
+                <tr>
+                    <th>Donation ID</th>
+                    <th>Campaign Name</th>
+                    <th>Donor Name</th>
+                    <th>Amount</th>
+                    <th>Date & Time</th>
+                    <th>Status</th>
+                    <th>Payment ID</th>
+                    <th>Receipt</th>
+                </tr>
+                </thead>
+
+                <tbody>
+
+                <tr th:each="donation : ${donations}">
+
+                    <td>
+                        <span class="donation-id"
+                              th:text="${donation.id}">
+                            1
+                        </span>
+                    </td>
+
+                    <td>
+                        <span class="campaign-name"
+                              th:text="${campaignNames.get(donation.campaignId)}">
+                            Campaign Name
+                        </span>
+                    </td>
+
+                    <td th:text="${donation.donorName}">
+                        Donor
+                    </td>
+
+                    <td>
+                        <span class="amount">
+                            ₹<span th:text="${#numbers.formatDecimal(donation.amount, 1, 2)}">100.00</span>
+                        </span>
+                    </td>
+
+                    <td>
+                        <span th:if="${donation.donationDate != null}"
+                              th:text="${#temporals.format(donation.donationDate, 'dd-MM-yyyy hh:mm a')}">
+                            11-12-2026
+                        </span>
+
+                        <span th:if="${donation.donationDate == null}">
+                            Date unavailable
+                        </span>
+                    </td>
+
+                    <td>
+                        <span class="status"
+                              th:text="${donation.paymentStatus}"
+                              th:classappend="${donation.paymentStatus == 'SUCCESS' ? ' success' :
+                              (donation.paymentStatus == 'PENDING' ? ' pending' : ' failed')}">
+                            SUCCESS
+                        </span>
+                    </td>
+
+                    <td th:text="${donation.razorpayPaymentId != null ?
+                        donation.razorpayPaymentId : 'Not Available'}">
+                        Payment ID
+                    </td>
+
+                    <td>
+                        <a th:if="${donation.paymentStatus == 'SUCCESS'}"
+                           th:href="@{/donation-receipt/{id}(id=${donation.id})}"
+                           class="receipt-btn">
+                            View Receipt
+                        </a>
+
+                        <span th:unless="${donation.paymentStatus == 'SUCCESS'}"
+                              class="receipt-disabled">
+                            Not Available
+                        </span>
+                    </td>
+
+                </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <!-- EMPTY STATE -->
+
+        <div class="empty" th:if="${#lists.isEmpty(donations)}">
+
+            <div class="empty-icon">♡</div>
+
+            <h3>No Donation History Found</h3>
+
+            <p>
+                You haven't made any donations yet.<br>
+                Explore campaigns and support a cause you care about.
+            </p>
+
+        </div>
+
+        <a th:href="@{/campaigns}" class="donate-btn">
+            Explore Campaigns →
+        </a>
+
+    </div>
+
+</div>
+
+<footer>
+    © 2026 <span>HopeFund</span>. Together, We Can Make a Difference.
+</footer>
+
+</body>
+</html>

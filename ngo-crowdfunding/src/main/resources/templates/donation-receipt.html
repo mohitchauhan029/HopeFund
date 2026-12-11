@@ -1,0 +1,400 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Donation Receipt - HopeFund</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f3f7f5;
+            color: #26332d;
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .receipt-container {
+            max-width: 700px;
+            margin: auto;
+        }
+
+        .receipt-card {
+            background: white;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 10px 35px rgba(0, 0, 0, 0.08);
+            border: 1px solid #e4ece7;
+        }
+
+        .receipt-header {
+            text-align: center;
+            padding: 25px 25px 28px;
+            border-bottom: 1px dashed #d8e2dc;
+        }
+
+        .logo {
+            width: 160px;
+            height: 160px;
+            object-fit: contain;
+            display: block;
+            margin: 0 auto -20px;
+        }
+
+        .tagline {
+            font-size: 13px;
+            color: #718078;
+            margin-bottom: 22px;
+        }
+
+        .receipt-title {
+            font-size: 25px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            color: #243c30;
+            margin-bottom: 16px;
+        }
+
+        .success-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            background: #e8f8ee;
+            color: #198754;
+            padding: 9px 17px;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .success-icon {
+            width: 18px;
+            height: 18px;
+            background: #198754;
+            color: white;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+        }
+
+        .amount-section {
+            text-align: center;
+            padding: 30px 20px;
+            background: #f8fbf9;
+        }
+
+        .amount-label {
+            color: #78867e;
+            font-size: 13px;
+            margin-bottom: 10px;
+        }
+
+        .amount {
+            font-size: 38px;
+            font-weight: 700;
+            color: #198754;
+        }
+
+        .currency {
+            font-size: 22px;
+        }
+
+        .details-section {
+            padding: 30px;
+        }
+
+        .details-title {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 22px;
+            color: #263c30;
+        }
+
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+            padding: 14px 0;
+            border-bottom: 1px solid #edf1ee;
+            font-size: 14px;
+        }
+
+        .detail-row:last-child {
+            border-bottom: none;
+        }
+
+        .detail-label {
+            color: #77847c;
+        }
+
+        .detail-value {
+            font-weight: 600;
+            text-align: right;
+            max-width: 60%;
+            overflow-wrap: anywhere;
+            color: #293b30;
+        }
+
+        .status-success {
+            color: #198754;
+        }
+
+        .receipt-footer {
+            text-align: center;
+            padding: 24px;
+            background: #f8fbf9;
+            border-top: 1px dashed #d8e2dc;
+        }
+
+        .thank-you {
+            font-size: 17px;
+            font-weight: 700;
+            color: #243c30;
+            margin-bottom: 8px;
+        }
+
+        .footer-text {
+            font-size: 12px;
+            line-height: 1.6;
+            color: #78867e;
+        }
+
+        .actions {
+            display: flex;
+            justify-content: center;
+            gap: 14px;
+            margin-top: 25px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 13px 24px;
+            border-radius: 9px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            transition: 0.2s;
+        }
+
+        .btn-primary {
+            background: #198754;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #146c43;
+        }
+
+        .btn-secondary {
+            background: white;
+            color: #34483b;
+            border: 1px solid #d5e1d9;
+        }
+
+        .btn-secondary:hover {
+            background: #edf4ef;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 20px 12px;
+            }
+
+            .receipt-header {
+                padding: 28px 15px;
+            }
+
+            .details-section {
+                padding: 22px 18px;
+            }
+
+            .receipt-title {
+                font-size: 22px;
+            }
+
+            .amount {
+                font-size: 32px;
+            }
+
+            .detail-row {
+                font-size: 13px;
+            }
+        }
+
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+
+            .receipt-container {
+                max-width: 100%;
+            }
+
+            .receipt-card {
+                box-shadow: none;
+                border: 1px solid #ddd;
+            }
+
+            .actions {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="receipt-container">
+
+    <div class="receipt-card">
+
+        <!-- Receipt Header -->
+        <div class="receipt-header">
+
+            <img src="/images/hopefund-logo.png"
+                 alt="HopeFund Logo"
+                 class="logo">
+
+            <p class="tagline">
+                Bringing Hope Through Your Generosity
+            </p>
+
+            <h1 class="receipt-title">
+                PAYMENT RECEIPT
+            </h1>
+
+            <div class="success-badge">
+                <span class="success-icon">✓</span>
+                Payment Successful
+            </div>
+
+        </div>
+
+        <!-- Donation Amount -->
+        <div class="amount-section">
+
+            <p class="amount-label">
+                Total Donation Amount
+            </p>
+
+            <div class="amount">
+                <span class="currency">₹</span>
+                <span th:text="${donation.amount}">1000</span>
+            </div>
+
+        </div>
+
+        <!-- Transaction Details -->
+        <div class="details-section">
+
+            <h2 class="details-title">
+                Transaction Details
+            </h2>
+
+            <div class="detail-row">
+                <span class="detail-label">Receipt ID</span>
+                <span class="detail-value"
+                      th:text="${donation.id}">
+                    1
+                </span>
+            </div>
+
+            <div class="detail-row">
+                <span class="detail-label">Donor Name</span>
+                <span class="detail-value"
+                      th:text="${user.name}">
+                    Donor Name
+                </span>
+            </div>
+
+            <div class="detail-row">
+                <span class="detail-label">Donor Email</span>
+                <span class="detail-value"
+                      th:text="${donation.donorEmail}">
+                    donor@example.com
+                </span>
+            </div>
+
+            <div class="detail-row">
+                <span class="detail-label">Campaign</span>
+                <span class="detail-value"
+                      th:text="${campaign != null ? campaign.title : 'Campaign Unavailable'}">
+                    Campaign Name
+                </span>
+            </div>
+
+            <div class="detail-row">
+                <span class="detail-label">Donation Date</span>
+                <span class="detail-value"
+                      th:text="${#temporals.format(donation.donationDate, 'dd MMM yyyy, hh:mm a')}">
+                    11 Dec 2026
+                </span>
+            </div>
+
+            <div class="detail-row">
+                <span class="detail-label">Payment Status</span>
+                <span class="detail-value status-success"
+                      th:text="${donation.paymentStatus}">
+                    SUCCESS
+                </span>
+            </div>
+
+            <div class="detail-row">
+                <span class="detail-label">Transaction ID</span>
+                <span class="detail-value"
+                      th:text="${donation.razorpayPaymentId != null ? donation.razorpayPaymentId : 'Not Available'}">
+                    Transaction ID
+                </span>
+            </div>
+
+        </div>
+
+        <!-- Footer -->
+        <div class="receipt-footer">
+
+            <p class="thank-you">
+                Thank You for Your Kind Donation!
+            </p>
+
+            <p class="footer-text">
+                Your generosity brings hope and support to those in need.
+                <br>
+                This receipt confirms your donation through HopeFund.
+            </p>
+
+        </div>
+
+    </div>
+
+    <!-- Buttons -->
+    <div class="actions">
+
+        <button class="btn btn-primary"
+                onclick="window.print()">
+            Print / Save PDF
+        </button>
+
+        <a th:href="@{/donor-dashboard}"
+           class="btn btn-secondary">
+            Back to Dashboard
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+</html>

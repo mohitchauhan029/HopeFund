@@ -1,0 +1,344 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - HopeFund</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --primary: #16865c;
+            --primary-dark: #106b48;
+            --text: #172b24;
+            --muted: #748178;
+            --border: #dfe9e3;
+        }
+
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 30px 15px;
+
+            background:
+                    radial-gradient(circle at top left, #dff5e8, transparent 45%),
+                    linear-gradient(135deg, #f4faf6, #eef5f1);
+        }
+
+        .register-wrapper {
+            width: 100%;
+            max-width: 480px;
+        }
+
+        .register-box {
+            width: 100%;
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            border: 1px solid #e5eee8;
+            box-shadow: 0 15px 45px rgba(22, 70, 45, 0.09);
+        }
+
+        .logo {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .logo img {
+            width: 175px;
+            max-width: 100%;
+            height: auto;
+            object-fit: contain;
+        }
+
+        .welcome-text {
+            text-align: center;
+            margin-bottom: 28px;
+        }
+
+        h2 {
+            color: var(--text);
+            font-size: 27px;
+            font-weight: 800;
+            margin-bottom: 9px;
+        }
+
+        .welcome-text p {
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 9px;
+            color: #34483b;
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 14px 15px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            font-size: 15px;
+            color: var(--text);
+            background: #fbfdfb;
+            transition: 0.2s;
+        }
+
+        input::placeholder {
+            color: #a0aaa4;
+        }
+
+        input:focus,
+        select:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: white;
+            box-shadow: 0 0 0 3px rgba(22, 134, 92, 0.10);
+        }
+
+        select {
+            cursor: pointer;
+        }
+
+        .document-section {
+            background: #f2f9f5;
+            border: 1px solid #dcece2;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 22px;
+        }
+
+        .document-section label {
+            color: var(--primary-dark);
+        }
+
+        .document-section p {
+            font-size: 13px;
+            color: #66756c;
+            margin-bottom: 15px;
+            line-height: 1.7;
+        }
+
+        .document-section input {
+            margin-bottom: 0;
+            background: white;
+            font-size: 13px;
+            padding: 12px;
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            margin-top: 5px;
+            border: none;
+            border-radius: 10px;
+            background: var(--primary);
+            color: white;
+            font-size: 16px;
+            font-weight: 750;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        button:hover {
+            background: var(--primary-dark);
+            transform: translateY(-1px);
+            box-shadow: 0 6px 15px rgba(22, 134, 92, 0.18);
+        }
+
+        .login-link {
+            text-align: center;
+            margin-top: 25px;
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .login-link a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 750;
+            margin-left: 4px;
+        }
+
+        .login-link a:hover {
+            text-decoration: underline;
+        }
+
+        .bottom-text {
+            text-align: center;
+            margin-top: 22px;
+            color: #84918b;
+            font-size: 12px;
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 18px 12px;
+                align-items: flex-start;
+            }
+
+            .register-box {
+                padding: 30px 22px;
+                border-radius: 16px;
+            }
+
+            h2 {
+                font-size: 24px;
+            }
+
+            .logo img {
+                width: 155px;
+            }
+
+            input,
+            select {
+                padding: 13px;
+                font-size: 14px;
+            }
+
+            button {
+                padding: 14px;
+            }
+
+            .document-section {
+                padding: 16px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="register-wrapper">
+
+    <div class="register-box">
+
+        <div class="logo">
+            <img src="/images/hopefund-logo.png" alt="HopeFund Logo">
+        </div>
+
+        <div class="welcome-text">
+            <h2>Create Your Account</h2>
+            <p>Join HopeFund and become a part of making a difference.</p>
+        </div>
+
+        <form action="/register" method="post" enctype="multipart/form-data">
+
+            <div class="form-group">
+                <label for="name">Full Name</label>
+                <input
+                        type="text"
+                        id="name"
+                        name="name"
+                        placeholder="Enter your full name"
+                        autocomplete="name"
+                        required>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="Enter your email address"
+                        autocomplete="email"
+                        required>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Create a password"
+                        autocomplete="new-password"
+                        required>
+            </div>
+
+            <div class="form-group">
+                <label for="role">Account Type</label>
+
+                <select name="role" id="role" required onchange="toggleDocument()">
+                    <option value="">Select Account Type</option>
+                    <option value="DONOR">Donor</option>
+                    <option value="NGO">NGO</option>
+                </select>
+            </div>
+
+            <div class="document-section" id="documentSection" style="display: none;">
+
+                <label for="document">NGO Registration Certificate</label>
+
+                <p>
+                    Upload your NGO registration document for Admin verification.
+                    Accepted formats: PDF, JPG, JPEG, PNG.
+                </p>
+
+                <input
+                        type="file"
+                        name="document"
+                        id="document"
+                        accept=".pdf,.jpg,.jpeg,.png">
+
+            </div>
+
+            <button type="submit">Create Account</button>
+
+        </form>
+
+        <div class="login-link">
+            Already have an account?
+            <a href="/login">Login</a>
+        </div>
+
+    </div>
+
+    <div class="bottom-text">
+        © 2026 HopeFund. Together, We Can Make a Difference.
+    </div>
+
+</div>
+
+<script>
+    function toggleDocument() {
+
+        const role = document.getElementById("role").value;
+        const section = document.getElementById("documentSection");
+        const documentInput = document.getElementById("document");
+
+        if (role === "NGO") {
+            section.style.display = "block";
+            documentInput.required = true;
+        } else {
+            section.style.display = "none";
+            documentInput.required = false;
+            documentInput.value = "";
+        }
+    }
+
+    window.addEventListener("DOMContentLoaded", toggleDocument);
+</script>
+
+</body>
+</html>

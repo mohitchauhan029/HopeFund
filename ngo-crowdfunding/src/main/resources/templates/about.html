@@ -1,0 +1,424 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About - HopeFund</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f9f6;
+            color: #26382d;
+            line-height: 1.6;
+        }
+
+        /* Navbar */
+        nav {
+            min-height: 78px;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 6%;
+            gap: 20px;
+            box-shadow: 0 3px 15px rgba(0, 0, 0, 0.06);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo img {
+            width: 145px;
+            max-width: 100%;
+            display: block;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #34483a;
+            padding: 10px 15px;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 600;
+            transition: 0.25s;
+        }
+
+        nav a:hover {
+            background: #eaf5ed;
+            color: #198754;
+        }
+
+        /* User Dropdown */
+        .user-menu {
+            position: relative;
+            display: inline-block;
+        }
+
+        .user-name {
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 10px 15px;
+            border-radius: 8px;
+            font-weight: 600;
+            color: #198754;
+            background: #eaf5ed;
+        }
+
+        .user-dropdown {
+            display: none;
+            position: absolute;
+            right: 0;
+            top: 100%;
+            padding-top: 8px;
+            min-width: 160px;
+            z-index: 1001;
+        }
+
+        .user-dropdown a {
+            display: block;
+            margin: 0;
+            background: white;
+            padding: 12px 16px;
+            border-radius: 8px;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+        }
+
+        .user-menu:hover .user-dropdown,
+        .user-menu:focus-within .user-dropdown {
+            display: block;
+        }
+
+        /* Hero */
+        .hero {
+            text-align: center;
+            padding: 75px 20px 65px;
+            background: linear-gradient(135deg, #e7f6eb, #f7fcf8);
+        }
+
+        .hero h1 {
+            font-size: 44px;
+            color: #185c35;
+            margin-bottom: 15px;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: #5b7162;
+            max-width: 650px;
+            margin: 0 auto;
+        }
+
+        .hero-line {
+            width: 65px;
+            height: 4px;
+            background: #27ae60;
+            border-radius: 5px;
+            margin: 22px auto 0;
+        }
+
+        /* Main Content */
+        .content {
+            width: 88%;
+            max-width: 1100px;
+            margin: 55px auto 75px;
+        }
+
+        .card {
+            background: white;
+            padding: 38px;
+            margin-bottom: 28px;
+            border-radius: 18px;
+            border: 1px solid #e8f0e9;
+            box-shadow: 0 7px 25px rgba(30, 80, 45, 0.06);
+            transition: transform 0.25s, box-shadow 0.25s;
+        }
+
+        .card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(30, 80, 45, 0.10);
+        }
+
+        .card h2 {
+            color: #198754;
+            font-size: 25px;
+            margin-bottom: 15px;
+        }
+
+        .card p {
+            color: #637267;
+            line-height: 1.9;
+            font-size: 16px;
+        }
+
+        /* Features */
+        .features {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 22px;
+            margin-top: 35px;
+        }
+
+        .feature {
+            background: white;
+            padding: 30px 24px;
+            border-radius: 17px;
+            text-align: center;
+            border: 1px solid #e5efe7;
+            box-shadow: 0 7px 22px rgba(30, 80, 45, 0.05);
+            transition: 0.25s;
+        }
+
+        .feature:hover {
+            transform: translateY(-5px);
+            border-color: #b6ddc2;
+            box-shadow: 0 12px 28px rgba(30, 80, 45, 0.10);
+        }
+
+        .feature-icon {
+            width: 58px;
+            height: 58px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 18px;
+            background: #e9f6ed;
+            border-radius: 15px;
+            font-size: 27px;
+        }
+
+        .feature h3 {
+            color: #198754;
+            font-size: 19px;
+            margin-bottom: 12px;
+        }
+
+        .feature p {
+            color: #68776c;
+            line-height: 1.7;
+            font-size: 15px;
+        }
+
+        /* Footer */
+        footer {
+            background: #174b2d;
+            color: #e8f5eb;
+            text-align: center;
+            padding: 25px 20px;
+            font-size: 14px;
+        }
+
+        /* Responsive */
+        @media (max-width: 850px) {
+            nav {
+                padding: 14px 4%;
+                flex-wrap: wrap;
+            }
+
+            .nav-links {
+                justify-content: center;
+            }
+
+            .features {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .hero h1 {
+                font-size: 36px;
+            }
+        }
+
+        @media (max-width: 550px) {
+            nav {
+                justify-content: center;
+                gap: 12px;
+            }
+
+            .logo {
+                width: 100%;
+                display: flex;
+                justify-content: center;
+            }
+
+            .logo img {
+                width: 125px;
+            }
+
+            .nav-links {
+                width: 100%;
+                gap: 3px;
+            }
+
+            nav a {
+                padding: 9px 10px;
+                font-size: 13px;
+                margin: 0;
+            }
+
+            .user-name {
+                padding: 9px 10px;
+                font-size: 13px;
+            }
+
+            .hero {
+                padding: 50px 18px 45px;
+            }
+
+            .hero h1 {
+                font-size: 30px;
+            }
+
+            .hero p {
+                font-size: 15px;
+            }
+
+            .content {
+                width: 92%;
+                margin: 35px auto 50px;
+            }
+
+            .card {
+                padding: 25px 22px;
+                border-radius: 14px;
+            }
+
+            .card h2 {
+                font-size: 21px;
+            }
+
+            .card p {
+                font-size: 15px;
+            }
+
+            .features {
+                grid-template-columns: 1fr;
+                gap: 17px;
+                margin-top: 25px;
+            }
+
+            .feature {
+                padding: 25px 20px;
+            }
+
+            footer {
+                font-size: 12px;
+                padding: 22px 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">
+        <img src="/images/hopefund-logo.png" alt="HopeFund Logo">
+    </div>
+
+    <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/campaigns">Campaigns</a>
+        <a href="/about">About</a>
+
+        <span th:if="${loggedInUser == null}">
+            <a href="/login">Login</a>
+        </span>
+
+        <div th:if="${loggedInUser != null}" class="user-menu">
+            <span class="user-name" tabindex="0">
+                👤 <span th:text="${loggedInUser.getName()}">User</span> ▾
+            </span>
+
+            <div class="user-dropdown">
+                <a href="/logout">🚪 Logout</a>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<section class="hero">
+    <h1>About HopeFund</h1>
+    <p>Connecting people with causes that need support.</p>
+    <div class="hero-line"></div>
+</section>
+
+<div class="content">
+
+    <div class="card">
+        <h2>🌱 Our Mission</h2>
+        <p>
+            HopeFund is a crowdfunding platform designed to connect
+            donors with meaningful social causes. Our goal is to make
+            fundraising simple, transparent, and accessible. We believe
+            that every contribution, no matter how small, can create a
+            positive impact and bring hope to people in need.
+        </p>
+    </div>
+
+    <div class="card">
+        <h2>🤝 How HopeFund Works</h2>
+        <p>
+            NGOs and organizations can create campaigns by adding their
+            campaign details, images, and funding goals. Donors can explore
+            available campaigns and contribute to the causes they want
+            to support. HopeFund brings organizations and donors together
+            through a simple and accessible online platform.
+        </p>
+    </div>
+
+    <div class="features">
+
+        <div class="feature">
+            <div class="feature-icon">🎯</div>
+            <h3>Create Campaigns</h3>
+            <p>
+                Organizations can create campaigns, share their causes,
+                and set funding goals to reach people who want to help.
+            </p>
+        </div>
+
+        <div class="feature">
+            <div class="feature-icon">💚</div>
+            <h3>Support Causes</h3>
+            <p>
+                Donors can discover meaningful campaigns and contribute
+                to the causes that matter most to them.
+            </p>
+        </div>
+
+        <div class="feature">
+            <div class="feature-icon">📊</div>
+            <h3>Track Donations</h3>
+            <p>
+                Donations are recorded and campaign progress is updated
+                automatically to help track fundraising activity.
+            </p>
+        </div>
+
+    </div>
+
+</div>
+
+<footer>
+    © 2026 HopeFund. Together, We Can Make a Difference.
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,316 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Campaign - HopeFund</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #eaf6ee, #f7faf8);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 20px;
+            color: #26382d;
+        }
+
+        .campaign-box {
+            width: 560px;
+            max-width: 100%;
+            background: white;
+            padding: 40px;
+            border-radius: 22px;
+            border: 1px solid #e5eee7;
+            box-shadow: 0 15px 45px rgba(35, 75, 49, 0.10);
+        }
+
+        .logo {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .logo img {
+            width: 175px;
+            max-width: 100%;
+        }
+
+        .heading-tag {
+            display: block;
+            width: fit-content;
+            margin: 0 auto 15px;
+            background: #e5f5eb;
+            color: #16834a;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            padding: 8px 15px;
+            border-radius: 30px;
+        }
+
+        h2 {
+            text-align: center;
+            color: #26382d;
+            margin-bottom: 12px;
+            font-size: 29px;
+            font-weight: 800;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #718078;
+            line-height: 1.7;
+            font-size: 14px;
+            margin-bottom: 30px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 9px;
+            color: #35493b;
+            font-weight: 700;
+            font-size: 14px;
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            padding: 14px;
+            margin-bottom: 22px;
+            border: 1px solid #dce7df;
+            border-radius: 11px;
+            font-size: 15px;
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: #fbfdfb;
+            color: #26382d;
+            transition: border-color 0.25s, box-shadow 0.25s;
+        }
+
+        input:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #16834a;
+            box-shadow: 0 0 0 3px rgba(22, 131, 74, 0.10);
+            background: white;
+        }
+
+        input::placeholder,
+        textarea::placeholder {
+            color: #a0aaa3;
+        }
+
+        textarea {
+            min-height: 140px;
+            resize: vertical;
+            line-height: 1.7;
+        }
+
+        input[type="number"] {
+            appearance: textfield;
+        }
+
+        input[type="file"] {
+            background: #f2faf5;
+            padding: 12px;
+            cursor: pointer;
+            border: 1px dashed #a9cfb5;
+        }
+
+        input[type="file"]::file-selector-button {
+            background: #e1f3e7;
+            color: #16834a;
+            border: none;
+            border-radius: 7px;
+            padding: 9px 13px;
+            margin-right: 12px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .image-info {
+            font-size: 12px;
+            color: #7a897f;
+            margin-top: -12px;
+            margin-bottom: 23px;
+            line-height: 1.6;
+        }
+
+        .message {
+            color: #b42318;
+            background: #fff0ee;
+            border: 1px solid #ffd9d4;
+            padding: 12px;
+            border-radius: 10px;
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 11px;
+            background: linear-gradient(100deg, #16834a, #249b5c);
+            color: white;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.25s, box-shadow 0.25s;
+            box-shadow: 0 6px 16px rgba(22, 131, 74, 0.18);
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 9px 22px rgba(22, 131, 74, 0.25);
+        }
+
+        .back-link {
+            text-align: center;
+            margin-top: 23px;
+        }
+
+        .back-link a {
+            color: #16834a;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 14px;
+        }
+
+        .back-link a:hover {
+            text-decoration: underline;
+        }
+
+        .bottom-note {
+            text-align: center;
+            color: #87948b;
+            font-size: 12px;
+            margin-top: 25px;
+            line-height: 1.7;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 22px 14px;
+                align-items: flex-start;
+            }
+
+            .campaign-box {
+                padding: 28px 22px;
+                border-radius: 17px;
+                margin: auto 0;
+            }
+
+            .logo img {
+                width: 150px;
+            }
+
+            h2 {
+                font-size: 25px;
+            }
+
+            .subtitle {
+                font-size: 13px;
+            }
+
+            input,
+            textarea {
+                font-size: 14px;
+                padding: 12px;
+            }
+        }
+
+        @media (max-width: 360px) {
+            .campaign-box {
+                padding: 24px 17px;
+            }
+
+            h2 {
+                font-size: 23px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="campaign-box">
+
+    <div class="logo">
+        <a href="/">
+            <img src="/images/hopefund-logo.png" alt="HopeFund">
+        </a>
+    </div>
+
+    <span class="heading-tag">MAKE A DIFFERENCE</span>
+
+    <h2>Create a Campaign</h2>
+
+    <p class="subtitle">
+        Start your fundraising journey and bring hope to those who need it.
+    </p>
+
+    <p th:if="${message}" th:text="${message}" class="message"></p>
+
+    <form action="/campaigns/create"
+          method="post"
+          enctype="multipart/form-data">
+
+        <label for="title">Campaign Title</label>
+        <input type="text"
+               id="title"
+               name="title"
+               placeholder="Enter campaign title"
+               required>
+
+        <label for="description">Campaign Description</label>
+        <textarea id="description"
+                  name="description"
+                  placeholder="Describe your campaign and how the funds will be used"
+                  required></textarea>
+
+        <label for="goalAmount">Goal Amount (₹)</label>
+        <input type="number"
+               id="goalAmount"
+               name="goalAmount"
+               placeholder="Enter required amount"
+               min="1"
+               step="0.01"
+               required>
+
+        <label for="campaignImage">Campaign Image</label>
+        <input type="file"
+               id="campaignImage"
+               name="campaignImage"
+               accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp">
+
+        <p class="image-info">
+            Optional: JPG, JPEG, PNG or WEBP. Maximum size 5 MB.
+        </p>
+
+        <button type="submit">❤️ Create Campaign</button>
+
+    </form>
+
+    <div class="back-link">
+        <a href="/campaigns">← Back to Campaigns</a>
+    </div>
+
+    <p class="bottom-note">
+        Every campaign begins with hope. Thank you for making a difference.
+    </p>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,345 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Campaign - HopeFund</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #eaf6ee, #f7faf8);
+            padding: 35px 16px;
+            color: #26382d;
+        }
+
+        .container {
+            max-width: 650px;
+            width: 100%;
+            margin: 20px auto;
+            background: white;
+            padding: 38px;
+            border-radius: 22px;
+            border: 1px solid #e2eee5;
+            box-shadow: 0 14px 40px rgba(35, 75, 49, 0.10);
+        }
+
+        .logo {
+            text-align: center;
+            margin-bottom: 22px;
+        }
+
+        .logo img {
+            width: 150px;
+            max-width: 100%;
+            height: auto;
+            object-fit: contain;
+        }
+
+        .heading-tag {
+            display: block;
+            width: fit-content;
+            margin: 0 auto 14px;
+            padding: 7px 15px;
+            border-radius: 30px;
+            background: #e5f5eb;
+            color: #16834a;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #26382d;
+            font-size: 28px;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #829087;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 28px;
+        }
+
+        label {
+            display: block;
+            margin-top: 22px;
+            margin-bottom: 9px;
+            font-size: 14px;
+            font-weight: 700;
+            color: #35493b;
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #dce7df;
+            border-radius: 11px;
+            font-size: 15px;
+            font-family: inherit;
+            color: #26382d;
+            background: #fbfdfb;
+            transition: border-color 0.25s, box-shadow 0.25s;
+        }
+
+        input:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #16834a;
+            box-shadow: 0 0 0 3px rgba(22, 131, 74, 0.10);
+            background: white;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 130px;
+            line-height: 1.6;
+        }
+
+        input[type="number"] {
+            appearance: textfield;
+        }
+
+        input[type="file"] {
+            padding: 12px;
+            background: #f5faf6;
+            cursor: pointer;
+        }
+
+        input[type="file"]::file-selector-button {
+            background: #e5f5eb;
+            color: #16834a;
+            border: none;
+            padding: 9px 13px;
+            margin-right: 12px;
+            border-radius: 7px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .image-section {
+            background: #f5faf6;
+            border: 1px solid #e2eee5;
+            border-radius: 14px;
+            padding: 18px;
+            margin-top: 10px;
+        }
+
+        .image-section label {
+            margin-top: 0;
+        }
+
+        .current-image {
+            display: block;
+            width: 100%;
+            max-height: 280px;
+            object-fit: cover;
+            border-radius: 12px;
+            margin-top: 12px;
+            border: 1px solid #e0eae3;
+        }
+
+        .image-info {
+            color: #7c8b81;
+            font-size: 13px;
+            line-height: 1.6;
+            margin-top: 10px;
+        }
+
+        .update-btn {
+            width: 100%;
+            margin-top: 30px;
+            background: linear-gradient(100deg, #16834a, #249b5c);
+            color: white;
+            border: none;
+            padding: 16px;
+            border-radius: 11px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 16px;
+            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 6px 16px rgba(22, 131, 74, 0.18);
+        }
+
+        .update-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 9px 22px rgba(22, 131, 74, 0.25);
+        }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 24px;
+            color: #16834a;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 14px;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+        .bottom-note {
+            text-align: center;
+            color: #89968d;
+            font-size: 12px;
+            line-height: 1.7;
+            margin-top: 25px;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 18px 12px;
+            }
+
+            .container {
+                padding: 28px 21px;
+                border-radius: 17px;
+                margin: 10px auto;
+            }
+
+            h1 {
+                font-size: 24px;
+            }
+
+            .subtitle {
+                font-size: 13px;
+            }
+
+            input,
+            textarea {
+                font-size: 14px;
+                padding: 12px;
+            }
+
+            .current-image {
+                max-height: 220px;
+            }
+
+            .update-btn {
+                font-size: 15px;
+                padding: 14px;
+            }
+        }
+
+        @media (max-width: 360px) {
+            .container {
+                padding: 23px 16px;
+            }
+
+            h1 {
+                font-size: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="logo">
+        <a href="/">
+            <img src="/images/hopefund-logo.png" alt="HopeFund Logo">
+        </a>
+    </div>
+
+    <span class="heading-tag">CAMPAIGN MANAGEMENT</span>
+
+    <h1>Edit Campaign</h1>
+
+    <p class="subtitle">
+        Update your campaign details and keep supporters informed.
+    </p>
+
+    <form action="/campaigns/edit"
+          method="post"
+          enctype="multipart/form-data">
+
+        <input type="hidden" name="id" th:value="${campaign.id}">
+
+        <label for="title">Campaign Title</label>
+        <input type="text"
+               id="title"
+               name="title"
+               th:value="${campaign.title}"
+               maxlength="200"
+               required>
+
+        <label for="description">Campaign Description</label>
+        <textarea id="description"
+                  name="description"
+                  rows="5"
+                  th:text="${campaign.description}"
+                  required></textarea>
+
+        <label for="goalAmount">Goal Amount (₹)</label>
+        <input type="number"
+               id="goalAmount"
+               name="goalAmount"
+               th:value="${campaign.goalAmount}"
+               min="1"
+               step="0.01"
+               required>
+
+        <div class="image-section">
+
+            <label>Current Campaign Image</label>
+
+            <img th:if="${campaign.imagePath != null and !campaign.imagePath.isEmpty()}"
+                 th:src="${campaign.imagePath}"
+                 class="current-image"
+                 alt="Current Campaign Image">
+
+            <p th:if="${campaign.imagePath == null or campaign.imagePath.isEmpty()}"
+               class="image-info">
+                No campaign image uploaded yet.
+            </p>
+
+            <label for="campaignImage">Upload New Image (Optional)</label>
+
+            <input type="file"
+                   id="campaignImage"
+                   name="campaignImage"
+                   accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp">
+
+            <p class="image-info">
+                JPG, JPEG, PNG or WEBP. Maximum size 5 MB.
+                Leave empty to keep the current image.
+            </p>
+
+        </div>
+
+        <button type="submit" class="update-btn">
+            Save Campaign Changes
+        </button>
+
+    </form>
+
+    <a href="/my-campaigns" class="back-link">
+        ← Back to My Campaigns
+    </a>
+
+    <p class="bottom-note">
+        HopeFund – Bringing Hope Through Your Generosity ❤️
+    </p>
+
+</div>
+
+</body>
+</html>
